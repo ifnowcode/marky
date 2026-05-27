@@ -1,0 +1,46 @@
+body, html {
+  margin: 0;
+  height: 100%;
+}
+
+#container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+#toolbar {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding: 0.5em 1em;
+  background-color: #333;
+  color: #eee;
+  border-bottom: 1px solid #444;
+}
+
+#main {
+  display: flex;
+  flex: 1;
+  height: 100%;
+}
+
+#editor, #preview {
+  width: 50%;
+  height: 100%;
+  padding: 1em;
+  box-sizing: border-box;
+  border: none;
+  resize: none;
+  font-family: monospace;
+}
+
+#editor {
+  background-color: #1e1e1e;
+  color: #dcdcdc;
+}
+
+#preview {
+  background-color: #fff;
+  overflow-y: auto;
+}

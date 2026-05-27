@@ -1,0 +1,22 @@
+body {
+  background-color: #ddd;
+  font-family: sans-serif;
+  padding: 1em;
+}
+
+pre {
+  background-color: #2d2d2d;
+  color: #f8f8f2;
+  padding: 1em;
+  border-radius: 4px;
+  font-family: monospace;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+code {
+  background: none;
+  padding: 0;
+  font-family: inherit;
+  color: inherit;
+}

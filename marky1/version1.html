@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Marky</title>
+  <link rel="stylesheet" href="css/style4.css">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+
+  <div id="container">
+    <div id="toolbar">
+      <div id="toolbar-edit">
+        <button onclick="setStyle('default')">Default</button>
+        <button onclick="setStyle('dark')">Dark</button>
+        <button onclick="setStyle('slml')">SLML</button>
+        <!-- -->
+        <label>
+          <input type="checkbox" id="editToggle" checked>
+          Editor
+        </label>
+      </div>
+      <div id="toolbar-preview">
+        <label>
+          <input type="checkbox" id="viewToggle" checked>
+          Preview
+        </label>
+        <label>
+          <input type="checkbox" id="liveToggle" checked>
+          Live
+        </label>
+        <span id="statusLabel"></span>
+        <div style="margin-left: auto; display: flex; align-items: center; gap: 0.5em;">
+          <label>
+          <input type="checkbox" id="rawToggle" checked>
+            Raw
+          </label>
+          <!--
+          <label for="rawToggle">Raw</label>
+          <input type="checkbox" id="rawToggle">
+          -->
+        </div>
+      </div>
+    </div>
+    <div id="main">
+      <textarea id="editor" placeholder="Enter markup here..."></textarea>
+      <iframe id="preview"></iframe>
+    </div>
+  </div>
+
+  <script>
+    const editor = document.getElementById('editor');
+    const preview = document.getElementById('preview');
+    let currentStyle = "default";
+    let live = true;
+    let raw = false;
+    let edit = true;
+    let view = true;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // Load saved content if available
+      editor.value = sessionStorage.getItem('editorContent') || "# Hello, Joel!\n\nThis is **live Markdown** preview.";
+      //editor.value = "<h1>Hello, Joel!</h1>\n<p>This is your live markup viewer.</p>";
+      live = document.getElementById("liveToggle").checked;
+      document.getElementById('statusLabel').textContent = live ? "[On]" : "[Off]";
+      raw = document.getElementById("rawToggle").checked;
+      edit = document.getElementById("editToggle").checked;
+      view = document.getElementById("viewToggle").checked;
+      flex(edit, view)
+      updatePreview();
+    });
+
+    //
+    // EDIT
+    //
+    document.getElementById('editToggle').addEventListener('change', (e) => {
+      edit = e.target.checked;
+      editor.classList.toggle('hidden', !edit);
+      flex(edit, view)
+    });
+
+    // Save content on input
+    editor.addEventListener('input', () => {
+      sessionStorage.setItem('editorContent', editor.value);
+      if (live) {
+        updatePreview();
+      }
+    });
+
+    //
+    // PREVIEW
+    //
+
+    document.getElementById('viewToggle').addEventListener('change', (e) => {
+      view = e.target.checked;
+      preview.classList.toggle('hidden', !view);
+      flex(edit, view)
+    });
+
+    document.getElementById('liveToggle').addEventListener('change', (e) => {
+      live = e.target.checked;
+      document.getElementById('statusLabel').textContent = live ? "[On]" : "[Off]";
+      // refresh if going live
+      if (live) {
+        updatePreview();
+      }
+    });
+
+    document.getElementById('rawToggle').addEventListener('change', (e) => {
+      raw = e.target.checked;
+      // refresh if going raw
+      updatePreview();
+    });
+    
+    function flex(showEditor, showPreview) {
+      // Adjust flex layout
+      if (showEditor && showPreview) {
+        editor.style.flex = "1";
+        preview.style.flex = "1";
+      } else if (showEditor) {
+        editor.style.flex = "1";
+        preview.style.flex = "0";
+      } else if (showPreview) {
+        editor.style.flex = "0";
+        preview.style.flex = "1";
+      }
+    }
+
+    function setStyle(styleName) {
+      currentStyle = styleName;
+      updatePreview();
+      document.getElementById('statusLabel').textContent = `Style: ${styleName}`;
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function formatHtml2(html) {
+      const tab = '  ';
+      let result = '';
+      let indent = '';
+      const parts = html.split(/>\s*</);
+      
+      console.log("Parts:", parts)
+      
+      for (let i = 0; i < parts.length; i++) {
+        let element = parts[i];
+
+        // Restore angle brackets
+        if (i === 0) {
+          element = element + '>';
+        } else if (i === parts.length - 1) {
+          element = '<' + element;
+        } else {
+          element = '<' + element + '>';
+        }
+
+        // Adjust indentation
+        if (element.match(/^<\/\w/)) {
+          indent = indent.slice(0, -tab.length);
+        }
+
+        //result += `${indent}<${element}>\n`;
+        result += indent + element + '\n';
+
+        if (element.match(/^<\w[^>]*[^\/]>$/)) {
+          indent += tab;
+        }
+      }
+
+      return result.trim();
+    }
+
+
+    function updatePreview() {
+      console.log("Rendering markup");
+      const markdown = editor.value;
+      const rendered = marked.parse(markdown);
+
+      const cssMap = {
+        default: "css/preview.css",
+        dark: "css/preview_dark.css",
+        slml: "css/preview_slml.css"
+      };
+
+      const cssUrl = cssMap[currentStyle];
+
+      const html = `
+        <!DOCTYPE html>\n
+        <html>\n
+        <head>\n
+        <link rel="stylesheet" href="${cssUrl}">\n
+        </head>\n
+        <body>\n
+        ${rendered}
+        </body>\n
+        </html>\n
+      `;
+
+      console.log(html)
+
+      if (raw) {
+        console.log("Raw HTML")
+        const formatted = formatHtml2(html);
+        const escaped = escapeHtml(formatted);
+        preview.srcdoc = `<pre><code>${escaped}</code></pre>`;
+      } else {
+        console.log("Markdown")
+        preview.srcdoc = html;
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MarkyV3</title>
+  <link rel="stylesheet" href="./assets/css/style4.css">
+  <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script> -->
+  <!-- <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script> -->
+  <script src="./assets/js/lib/highlight.min.js"></script>
+  <script src="./assets/js/lib/marked.min.js"></script>
+  <script src="./assets/js/lib/purify.min.js"></script>
+  <script src='./assets/js/resources.js'></script>
+</head>
+<body>
+
+  <div id="container">
+    <div id="toolbar">
+      <!-- Edit -->
+      <div id="toolbar-edit">
+        <!-- -->
+        <div class="dropdown">
+          <button class="dropdown-toggle">Menu ▾</button>
+          <ul class="dropdown-menu">
+            <li><a target='_blank' href="https://www.markdown-cheatsheet.com/">MD Cheatsheet</a></li>
+            <li><a target='_blank' href="https://markdownlivepreview.com/">Online Viewer</a></li>
+          </ul>
+        </div>
+        <!-- -->
+        <button id="buttonDark" style="font-size: 14px; padding: 0" onclick="toggleDarkMode()"></button>
+        <!-- -->
+        <select id="modeSelector" onchange="setMode(this.value)">
+          <option value="markdown">Markdown</option>
+          <option value="html">HTML</option>
+          <option value="slml">SLML</option>
+        </select>
+        <!-- -->
+        <button id="buttonReset" style="font-size: 14px; padding: 0" onclick="Reset()"></button>
+        <!-- -->
+        <div>
+          <label>
+            <input type="checkbox" id="datasepsToggle" checked>
+            Dataseps
+          </label>
+          <label>
+            <input type="checkbox" id="slmlToggle" checked>
+            SLML
+          </label>
+          <label>
+            <input type="checkbox" id="editToggle" checked>
+            Editor
+          </label>
+        </div>
+      </div>
+      <!-- Sync -->
+      <div id="toolbar-sync">
+        <!-- https://emojidb.org/sync-emojis ⇄ 🔁 ↔️ -->
+        <input type="checkbox" id="syncScrollToggle" checked> ↔️
+      </div>
+      <!-- Preview -->
+      <div id="toolbar-preview">
+        <label>
+          <input type="checkbox" id="viewToggle" checked>
+          Preview
+        </label>
+        <label>
+          <input type="checkbox" id="liveToggle" checked>
+          Live
+        </label>
+        <!-- -->
+        <label>
+          Theme:
+          <select id="styleSelector" class="styleSelector" onchange="setStyle(this.value)">
+            <option value="default">Default</option>
+            <option value="dark">Dark</option>
+            <option value="slml">SLML</option>
+            <option value="slate">Slate</option>
+            <option value="none">None</option>
+          </select>
+        </label>
+        <span id="statusLabel"></span>
+        <div>
+          <label>
+          <input type="checkbox" id="rawToggle">
+            HTML
+          </label>
+          <!--
+          <label for="rawToggle">Raw</label>
+          <input type="checkbox" id="rawToggle">
+          -->
+        </div>
+        <!-- -->
+        <select id="templateSelector" class="styleSelector" onchange="setTemplate(this.value)">
+          <option value="basic">Basic</option>
+        </select>
+      </div>
+    </div>
+    <div id="main">
+      <!-- https://www.w3schools.com/tags/tag_textarea.asp -->
+      <!-- https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/textarea -->
+      <!-- https://www.w3docs.com/learn-html/html-textarea-tag.html -->
+      <textarea id="editor" placeholder="Enter markup here..."></textarea>
+      <div id="preview" class="preview-container"></div>
+    </div>
+  </div>
+  <script src='./assets/js/marky.js'></script>
+  <script>
+    const buttonDark = document.getElementById('buttonDark');
+    const buttonReset = document.getElementById('buttonReset');
+    const dropdown = document.querySelector('.dropdown');
+    const toggle = dropdown.querySelector('.dropdown-toggle');
+    const menu = dropdown.querySelector('.dropdown-menu');
+    let dark = false;
+    
+    window.addEventListener('DOMContentLoaded', () => {
+      buttonDark.innerHTML = darkButtonText[0];
+      buttonReset.innerHTML = resetButtonText;
+    });
+
+    toggle.addEventListener('click', () => {
+      menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+    });
+
+    menu.addEventListener('click', (e) => {
+      if (e.target.tagName === 'LI') {
+        const value = e.target.getAttribute('data-value');
+        toggle.textContent = e.target.textContent + ' ▾';
+        menu.style.display = 'none';
+        setStyle(value); // Your custom function
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!dropdown.contains(e.target)) {
+        menu.style.display = 'none';
+      }
+    });
+    
+    function toggleDarkMode() {
+      dark = !dark;
+      text = dark ? darkButtonText[1] : darkButtonText[0]
+      buttonDark.innerHTML = text;
+      console.log("Style is", text);
+    }
+    
+    function Reset() {
+      if (currentMode === "markdown") {
+        console.log("Markdown Mode!");
+      }
+      else if (currentMode === "html") {
+        console.log("HTML Mode!");
+      }
+      else if (currentMode === "slml") {
+        console.log("SLML Mode!");
+      }
+      editor.value = getDefaultEditorData();
+      sessionStorage.setItem('editorContent', editor.value);
+      if (view) updatePreview(currentMode);
+    }
+  </script>
+</body>
+</html>

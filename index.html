@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Three Button Menu</title>
+
+<style>
+  body {
+    font-family: system-ui, sans-serif;
+    background: #f5f5f5;
+    margin: 0;
+    padding: 2em;
+    display: flex;
+    justify-content: center;
+  }
+
+  .menu {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    width: 260px;
+  }
+
+  .menu a {
+    display: inline-block;      /* allows width to grow with content */
+    /*white-space: nowrap;*/        /* prevents text wrapping */
+    /*width: fit-content;*/         /* button grows to fit text */
+    padding: 1em 1.5em;
+    text-align: center;
+    text-decoration: none;
+    font-size: 1.1em;
+    font-weight: 600;
+    color: white;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #4a90e2, #357ab8);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .menu a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+  }
+
+  .menu a:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+  }
+</style>
+</head>
+
+<body>
+
+  <div class="menu">
+    <a href="./marky1/index.html">Marky V1 (uses iframe src)</a>
+    <a href="./marky2/index.html">Marky V2 (use iframe doc)</a>
+    <a href="./marky3/index.html">Marky V3 (uses div)</a>
+  </div>
+
+</body>
+</html>

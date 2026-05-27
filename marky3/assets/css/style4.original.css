@@ -1,0 +1,149 @@
+.hidden {
+  display: none !important;
+}
+
+body, html {
+  margin: 0;
+  height: 100%;
+}
+
+#container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+#toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5em 1em;
+  background-color: #333;
+  color: #eee;
+  border-bottom: 1px solid #444;
+  font-family: sans-serif;
+}
+
+#toolbar-edit {
+  background-color: #444;
+  display: flex;
+  gap: 0.8em;
+  align-items: center;
+  margin-right: 1%;
+  padding: 3px;
+  width: 48%;
+  border-style: solid;
+  border-color: #222;
+  border-radius: 5px;
+}
+
+#toolbar-sync {
+  background-color: #222;
+  display: flex;
+  gap: 0.8em;
+  align-items: center;
+  margin-left: 1%;
+  padding: 3px;
+  height: 28px;
+  border-style: solid;
+  border-color: #222;
+  border-radius: 5px;
+}
+
+#toolbar-preview {
+  background-color: #222;
+  display: flex;
+  gap: 0.8em;
+  align-items: center;
+  margin-left: 1%;
+  padding: 3px;
+  width: 50%;
+  height: 28px;
+  border-style: solid;
+  border-color: #222;
+  border-radius: 5px;
+}
+
+#main {
+  background-color: #000;
+  display: flex;
+  height: 100%;
+  width: 100%;
+}
+
+#editor, #preview {
+  flex: 1;
+  height: 100%;
+  /* padding: 1em;*/
+  box-sizing: border-box;
+  border: none;
+  resize: none;
+  font-family: monospace;
+}
+
+#editor {
+  background-color: #1e1e1e;
+  color: #dcdcdc;
+}
+
+#preview {
+  background-color: #fff;
+  overflow-y: auto;
+}
+
+.preview-container {
+  flex: 1;
+  padding: 1em;
+  overflow-y: auto;
+  background-color: #1e293b; /* Slate background */
+  color: #e2e8f0;
+  font-family: system-ui, sans-serif;
+}
+
+#styleSelector {
+  background-color: #222;
+  color: #eee;
+  border: 1px solid #555;
+  padding: 0.3em 0.6em;
+  font-size: 0.9em;
+  border-radius: 4px;
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-toggle {
+  background-color: #eee;
+  border: 1px solid #ccc;
+  /* padding: 0.5em 1em; */
+  cursor: pointer;
+  font-size: 1em;
+  border-radius: 4px;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1000;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: none;
+  min-width: 160px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.dropdown-menu li {
+  padding: 0.5em 0.5em;
+  cursor: pointer;
+}
+
+.dropdown-menu li:hover {
+  background-color: #f0f0f0;
+}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MarkyV3</title>
+  <link rel="stylesheet" href="css/style5.css">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+</head>
+<body>
+
+  <div id="container">
+    <div id="toolbar">
+      <div id="toolbar-edit">
+        <!-- -->
+        <div class="dropdown">
+          <button class="dropdown-toggle">Menu ▾</button>
+          <ul class="dropdown-menu">
+            <li><a target='_blank' href="https://www.markdown-cheatsheet.com/">MD Cheatsheet</a></li>
+          </ul>
+        </div>
+        <!-- -->
+        <button id="buttonDark" onclick="toggleDarkMode('default')">Light</button>
+        <!-- -->
+        <select id="modeSelector" onchange="setMode(this.value)">
+          <option value="markdown">Markdown</option>
+          <option value="html">HTML</option>
+          <option value="slml">SLML</option>
+          <!-- Add more styles here -->
+        </select>
+        <!-- -->
+        <div>
+          <label>
+            <input type="checkbox" id="editToggle" checked>
+            Editor
+          </label>
+        </div>
+      </div>
+      <div id="toolbar-sync">
+        <input type="checkbox" id="syncScrollToggle" checked> Sync
+      </div>
+      <div id="toolbar-preview">
+        <label>
+          <input type="checkbox" id="viewToggle" checked>
+          Preview
+        </label>
+        <label>
+          <input type="checkbox" id="liveToggle" checked>
+          Live
+        </label>
+        <!-- -->
+        <label>
+          Theme:
+          <select id="styleSelector" onchange="setStyle(this.value)">
+            <option value="default">Default</option>
+            <option value="dark">Dark</option>
+            <option value="slml">SLML</option>
+            <option value="slate">Slate</option>
+            <option value="none">None</option>
+          </select>
+        </label>
+        <span id="statusLabel"></span>
+        <div>
+          <label>
+          <input type="checkbox" id="rawToggle">
+            HTML
+          </label>
+          <!--
+          <label for="rawToggle">Raw</label>
+          <input type="checkbox" id="rawToggle">
+          -->
+        </div>
+      </div>
+    </div>
+    <div id="main">
+      <textarea id="editor" placeholder="Enter markup here..."></textarea>
+      <div id="preview" class="preview-container"></div>
+    </div>
+  </div>
+  <script src='js/marky.js'></script>
+  <script>hljs.highlightAll();</script>
+    <script>
+    const button = document.getElementById('buttonDark');
+    const dropdown = document.querySelector('.dropdown');
+    const toggle = dropdown.querySelector('.dropdown-toggle');
+    const menu = dropdown.querySelector('.dropdown-menu');
+    let dark = false;
+
+    toggle.addEventListener('click', () => {
+      menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+    });
+
+    menu.addEventListener('click', (e) => {
+      if (e.target.tagName === 'LI') {
+        const value = e.target.getAttribute('data-value');
+        toggle.textContent = e.target.textContent + ' ▾';
+        menu.style.display = 'none';
+        setStyle(value); // Your custom function
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!dropdown.contains(e.target)) {
+        menu.style.display = 'none';
+      }
+    });
+    
+    function toggleDarkMode() {
+      dark = !dark;
+      button.innerHTML = dark ? "Dark" : "Light";
+      console.log("Style is", dark ? "Dark" : "Light");
+    }
+  </script>
+</body>
+</html>
