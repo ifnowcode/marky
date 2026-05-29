@@ -1,12 +1,14 @@
 # Marky — A Live Markdown + HTML Sandbox Editor
 
+[https://ifnowcode.github.io/marky](https://ifnowcode.github.io/marky)
+
 Marky is a fast, lightweight, browser‑based Markdown editor and previewer designed for **live editing, scroll‑sync, SLML/Dataseps parsing**, and safe **HTML/script prototyping**. It’s built for rapid iteration, debugging, and experimentation without needing a full project scaffold.
 
---
+---
 
 Disclaimer: The following was written by AI and has not been vetted or edited yet.
 
---
+---
 
 ## ✨ Features
 
